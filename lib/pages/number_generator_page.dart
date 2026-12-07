@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:number_generator/widgets/button_widget.dart';
 
@@ -9,7 +10,23 @@ class NumberGeneratorPage extends StatefulWidget {
 }
 
 class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
+
+  // variables
+  final Random random = Random();
+
+  int firstNumber = 0;
+  int secondNumber = 0;
+
   @override
+  void initState(){
+    super.initState();
+    generateNumber();
+  }
+  void generateNumber(){
+    firstNumber = random.nextInt(100) + 1;
+    secondNumber = random.nextInt(100) + 1;
+  }
+
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0xff0F172A),
@@ -60,7 +77,7 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
 
                         onPressed: (){},
                         child: Text(
-                          "25",
+                          "$firstNumber",
                           style: TextStyle(
                             fontSize: 25,
                             fontWeight: FontWeight.bold
@@ -88,7 +105,7 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
                         onPressed: (){},
 
                         child: Text(
-                          "10",
+                          "$secondNumber",
                           style: TextStyle(
                             fontSize: 25,
                             fontWeight: FontWeight.bold
