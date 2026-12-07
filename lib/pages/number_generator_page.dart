@@ -11,11 +11,15 @@ class NumberGeneratorPage extends StatefulWidget {
 
 class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
 
-  // variables
+  // number variables
   final Random random = Random();
 
   int firstNumber = 0;
   int secondNumber = 0;
+
+  // score variables
+  int correct = 0;
+  int incorrect = 0;
 
   @override
   void initState(){
@@ -28,9 +32,13 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
   }
 
   void checkAnswer(int selectedNumber){
-    if(selectedNumber == firstNumber || selectedNumber == secondNumber){
-      print("Selected Number: $selectedNumber");
-    }
+    setState(() {
+      if(selectedNumber == firstNumber){
+        correct++;
+      } else {
+        incorrect++;
+      }
+    });
   }
 
   Widget build(BuildContext context) {
@@ -147,7 +155,7 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
                   child: Column(
                     children: [
                     Text(
-                    "Correct: 0",
+                    "Correct: $correct",
                     style: TextStyle(
                       color: Colors.green,
                       fontSize: 22,
@@ -158,7 +166,7 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
                   SizedBox(height: 15),
 
                     Text(
-                    "Incorrect: 0",
+                    "Incorrect: $incorrect",
                     style: TextStyle(
                       color: Colors.red,
                       fontSize: 22,
