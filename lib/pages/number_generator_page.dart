@@ -27,6 +27,12 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
     secondNumber = random.nextInt(100) + 1;
   }
 
+  void checkAnswer(int selectedNumber){
+    if(selectedNumber == firstNumber || selectedNumber == secondNumber){
+      print("Selected Number: $selectedNumber");
+    }
+  }
+
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Color(0xff0F172A),
@@ -75,7 +81,7 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
                           ),
                         ),
 
-                        onPressed: (){},
+                        onPressed: (){checkAnswer(firstNumber);},
                         child: Text(
                           "$firstNumber",
                           style: TextStyle(
@@ -102,7 +108,7 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
                             borderRadius: BorderRadius.circular(20),
                           ),
                         ),
-                        onPressed: (){},
+                        onPressed: (){checkAnswer(secondNumber);},
 
                         child: Text(
                           "$secondNumber",
