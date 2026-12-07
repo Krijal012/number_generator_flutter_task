@@ -33,11 +33,20 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
 
   void checkAnswer(int selectedNumber){
     setState(() {
-      if(selectedNumber == firstNumber){
-        correct++;
-      } else {
-        incorrect++;
+      if(firstNumber > secondNumber){
+        if(selectedNumber == firstNumber){
+          correct++;
+        } else {
+          incorrect++;
+        }
+      } else if (secondNumber > firstNumber){
+        if(selectedNumber == secondNumber){
+          correct++;
+        } else {
+          incorrect++;
+        }
       }
+      generateNumber();
     });
   }
 
