@@ -21,6 +21,9 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
   int correct = 0;
   int incorrect = 0;
 
+  // attempt variable
+  int attempts = 0;
+
   @override
   void initState(){
     super.initState();
@@ -33,20 +36,27 @@ class _NumberGeneratorPageState extends State<NumberGeneratorPage> {
 
   void checkAnswer(int selectedNumber){
     setState(() {
-      if(firstNumber > secondNumber){
+      if(firstNumber == secondNumber){
+        print("Draw");
+      } else if(firstNumber > secondNumber){
         if(selectedNumber == firstNumber){
           correct++;
         } else {
           incorrect++;
         }
-      } else if (secondNumber > firstNumber){
+      } else {
         if(selectedNumber == secondNumber){
           correct++;
         } else {
           incorrect++;
         }
       }
-      generateNumber();
+
+      attempts++;
+
+      if(attempts < 10){
+        generateNumber();
+      }
     });
   }
 
